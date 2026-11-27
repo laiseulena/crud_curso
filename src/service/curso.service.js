@@ -9,7 +9,12 @@ async function createCursoService(novoCurso) {
 
     return cursoSalvo;
 }
-
+async function readAllCursoService() {
+    const cursos = await cursoRepository.readAllCursoRepository();
+    
+    return cursos;
+}
 export default {
-    createCursoService
+    createCursoService,
+    readAllCursoService
 }

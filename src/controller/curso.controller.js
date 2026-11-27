@@ -11,7 +11,15 @@ async function createCursoController(request, response) {
         response.status(400).send(error.message);
     }
 }
-
+async function readAllCursoController(request, response) {
+    try {
+        const cursos = await cursoService.readAllCursoService();
+        response.status(200).send({cursos});
+    } catch (error) {
+        response.status(404).send(error.message);
+    }
+}
 export default {
-    createCursoController
+    createCursoController,
+    readAllCursoController
 }
