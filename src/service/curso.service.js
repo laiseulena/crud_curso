@@ -14,7 +14,18 @@ async function readAllCursoService() {
     
     return cursos;
 }
+
+async function updateCursoService(id, cursoAtualizado) {
+    const cursoRetorno = await cursoRepository.
+    updateCursoRepository(id, cursoAtualizado);
+
+    if (!cursoRetorno) {
+        throw new Error("Erro ao atualizar curso!");
+    }
+    return cursoRetorno;
+}
 export default {
     createCursoService,
-    readAllCursoService
+    readAllCursoService,
+    updateCursoService
 }

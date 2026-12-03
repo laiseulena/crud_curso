@@ -49,7 +49,34 @@ function readAllCursoRepository() {
         );
     })
 }
+function updateCursoRepository(id, cursoAtualizado) {
+    return new Promise((resolve, reject) => {
+        const {
+            nome,
+            area,
+            nivel,
+            modalidade
+        } = cursoAtualizado;
+
+        db.run(
+           `UPDATE curso
+            SET nome  = ?, 
+                area = ?, 
+                nivel  = ?,
+                modalidade = ?
+             WHERE id_curso = ?`,
+                [nome, area, nivel, modalidade, id],
+                error => {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(cursoAtualizado);
+                    }}
+        );
+    });
+}
 export default {
     createCursoRepository,
-    readAllCursoRepository
+    readAllCursoRepository,
+    updateCursoRepository
 }
