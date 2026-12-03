@@ -75,8 +75,26 @@ function updateCursoRepository(id, cursoAtualizado) {
         );
     });
 }
+function deleteCursoRepository(id) {
+    return new Promise((resolve, reject) => { 
+        db.run(
+            'DELETE FROM curso WHERE id_curso = ?',
+            [id],
+            (error) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve({
+                        message: `Curso ${id} deletado com sucesso!`
+                    });
+                }
+            }
+        );
+    });
+}
 export default {
     createCursoRepository,
     readAllCursoRepository,
-    updateCursoRepository
+    updateCursoRepository,
+    deleteCursoRepository
 }
